@@ -1,0 +1,6 @@
+{
+  "name": "APEX PRIME — Standalone Paper Trading Terminal",
+  "description": "Standalone mobile-first paper trading terminal for Delta Exchange India derivatives powered by the APEX Live Market Analysis Engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

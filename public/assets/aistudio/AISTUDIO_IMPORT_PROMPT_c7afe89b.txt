@@ -1,0 +1,14 @@
+Use the attached APEX PRIME source-code pack and the companion project ZIP as the source of truth.
+
+IMPORTANT: This is an existing application. Do not redesign it, replace it with a new demo, simplify the strategy, or invent missing engine logic.
+
+1. Reconstruct the exact folder and file paths from the source-code pack. Use the companion ZIP for the original binary assets and screenshots. Preserve all source files and assets.
+2. Before changing anything, inspect the complete project structure, package.json, server.ts, Vite configuration, API routes, WebSocket flow, analysis engine, paper execution adapter, and tests.
+3. Keep the existing React + TypeScript frontend and Express + WebSocket backend. Adapt only what is strictly necessary for Google AI Studio Build mode's Node.js runtime and Cloud Run deployment.
+4. Preserve the APEX engine logic and its existing controls. Selecting a market or timeframe must not start analysis. The engine must remain IDLE until the user explicitly presses START. STOP must stop evaluation and feeds as implemented. Do not change strategy thresholds, entry/exit rules, risk rules, or paper execution semantics unless a real build/runtime error requires a minimal fix.
+5. Keep this as a PAPER-TRADING application. Do not add real Delta Exchange order placement, private API credentials, or live-money trading. Do not expose any secret in client-side code.
+6. Keep GEMINI_API_KEY (only if actually used) in AI Studio's server-side Secrets panel. Never hardcode API keys. The supplied .env.example contains placeholders, not real credentials.
+7. Install dependencies using the supported package manager, run the build and available tests, and fix only errors that are genuinely caused by this environment. Do not say that tests passed unless they were actually run and passed.
+8. Verify that the frontend, /api endpoints, /ws/market WebSocket, market selection, timeframe selection, chart, paper wallet, paper positions, trade history, manual close, audit log, and START/STOP behavior work in the preview.
+9. Be careful with Cloud Run's serverless lifecycle: explain any limitation affecting the in-memory paper wallet, continuous engine loop, WebSocket connection, or process restarts. Do not claim the engine runs 24/7 when no instance is active.
+10. First report the detected project structure and any blockers. Then make the smallest required changes, show the exact files changed, and verify the result. Do not silently replace files or fabricate successful deployment.
